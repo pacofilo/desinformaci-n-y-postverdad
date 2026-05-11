@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Posverdad y Desinformación — Filosofía · IES Alquipir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #FAF9F5;
+      --bg-secondary: #F0EDE6;
+      --bg-card: #FFFFFF;
+      --text-primary: #2D2B28;
+      --text-secondary: #6B6560;
+      --text-tertiary: #9B9590;
+      --accent: #D97757;
+      --accent-deep: #B65E43;
+      --accent-light: rgba(217, 119, 87, 0.10);
+      --border: rgba(0, 0, 0, 0.07);
+      --border-hover: rgba(0, 0, 0, 0.15);
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+      --shadow-md: 0 3px 12px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.04);
+      --shadow-lg: 0 22px 70px rgba(45,43,40,0.18);
+      --radius: 14px;
+      --radius-sm: 8px;
+      --max: 1280px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(217,119,87,0.12), transparent 28rem),
+        radial-gradient(circle at 85% 10%, rgba(46,125,140,0.08), transparent 24rem),
+        var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      font-size: 16px;
+    }
+    .header {
+      background: rgba(250, 249, 245, 0.88);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .header-inner {
+      max-width: var(--max); margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .logo-area { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .logo-icon {
+      width: 38px; height: 38px; background: var(--accent);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 700; font-size: 18px; flex: 0 0 auto;
+    }
+    .logo-text {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 23px; color: var(--text-primary); letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .header-actions { display: flex; gap: 8px; align-items: center; }
+    .header-badge, .pill {
+      font-size: 12px; color: var(--text-tertiary); background: var(--bg-secondary);
+      padding: 5px 12px; border-radius: 20px; font-weight: 600; border: 1px solid transparent;
+    }
+    button { font-family: inherit; }
+    .btn {
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--text-primary);
+      border-radius: 999px; padding: 8px 13px; font-weight: 700; font-size: 13px;
+      cursor: pointer; transition: all .2s ease; box-shadow: var(--shadow-sm);
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--border-hover); box-shadow: var(--shadow-md); }
+    .btn.accent { background: var(--accent); color: white; border-color: transparent; }
+
+    .main { max-width: var(--max); margin: 0 auto; padding: 42px 20px 80px; }
+    .hero {
+      display: grid; grid-template-columns: 1.25fr .75fr; gap: 22px; align-items: stretch;
+      margin-bottom: 44px;
+    }
+    .hero-panel, .side-panel, .info-panel {
+      background: rgba(255,255,255,.78); border: 1px solid var(--border);
+      border-radius: 22px; box-shadow: var(--shadow-sm); overflow: hidden;
+    }
+    .hero-panel { padding: clamp(28px, 5vw, 56px); position: relative; }
+    .eyebrow { color: var(--accent); font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 14px; display: block; }
+    .hero h1 {
+      font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(44px, 8vw, 92px);
+      font-weight: 400; letter-spacing: -0.04em; line-height: .96; max-width: 880px; margin-bottom: 18px;
+    }
+    .hero .lead { color: var(--text-secondary); font-size: 18px; line-height: 1.75; max-width: 820px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .side-panel { padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .side-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 34px; font-style: italic; line-height: 1.05; }
+    .side-panel ul { list-style: none; display: grid; gap: 10px; }
+    .side-panel a { color: var(--text-primary); text-decoration: none; display: flex; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--bg-primary); border: 1px solid var(--border); font-size: 14px; font-weight: 700; }
+    .side-panel a:hover { border-color: var(--accent); color: var(--accent-deep); }
+
+    .section { margin-bottom: 64px; scroll-margin-top: 86px; }
+    .section-header { text-align: center; margin-bottom: 32px; padding: 20px 0 0; }
+    .sh-icon { font-size: 30px; margin-bottom: 6px; display: block; }
+    .section-title {
+      font-family: 'Instrument Serif', Georgia, serif; font-style: italic;
+      font-size: clamp(48px, 7vw, 86px); font-weight: 400; line-height: 1.05;
+      letter-spacing: .05em; color: var(--sc, var(--text-primary)); margin-bottom: 18px; display: block;
+    }
+    .sh-rule-row { display: flex; align-items: center; gap: 12px; max-width: 720px; margin: 0 auto; }
+    .sh-rule { flex: 1; height: 1.5px; background: var(--sc, var(--accent)); opacity: .4; }
+    .sh-gem { font-size: 10px; color: var(--sc, var(--accent)); opacity: .65; flex-shrink: 0; }
+
+    .intro-text {
+      max-width: 980px; margin: 0 auto 24px; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 28px; color: var(--text-secondary); box-shadow: var(--shadow-sm);
+    }
+    .intro-text p + p { margin-top: 12px; }
+    .question-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin-top: 18px; }
+    .question-list span { background: var(--accent-light); color: var(--text-primary); border-radius: 12px; padding: 11px 13px; border: 1px solid rgba(217,119,87,.14); font-weight: 600; }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .cards-grid.two { grid-template-columns: repeat(2, 1fr); }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      color: inherit; transition: all .22s ease; display: flex; flex-direction: column; overflow: hidden;
+      position: relative; text-align: left; min-height: 250px; cursor: pointer;
+    }
+    .card:hover { border-color: var(--border-hover); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .card:hover .card-title { color: var(--accent); }
+    .card-top {
+      min-height: 96px; padding: 18px 20px; background: linear-gradient(135deg, var(--card-bg, var(--accent-light)), rgba(255,255,255,.45));
+      border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    }
+    .card-icon { font-size: 34px; opacity: .92; }
+    .card-num { font-family: 'Instrument Serif', Georgia, serif; font-size: 46px; line-height: 1; color: var(--sc, var(--accent)); opacity: .45; }
+    .card-body { padding: 20px 22px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-title { font-size: 18px; font-weight: 800; color: var(--text-primary); transition: color .2s ease; line-height: 1.28; padding-right: 20px; }
+    .card-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.55; }
+    .card-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 800; color: var(--accent-deep); background: var(--accent-light); padding: 4px 9px; border-radius: 7px; width: fit-content; margin-top: auto; }
+    .card-arrow { position: absolute; bottom: 18px; right: 20px; color: var(--text-tertiary); opacity: 0; transform: translateX(-4px); transition: all .2s ease; font-size: 15px; }
+    .card:hover .card-arrow { opacity: 1; transform: translateX(0); }
+
+    .kialo-map { display: grid; gap: 14px; max-width: 980px; margin: 0 auto; }
+    .thesis { background: var(--text-primary); color: white; border-radius: 18px; padding: 22px; box-shadow: var(--shadow-md); }
+    .thesis .label { color: rgba(255,255,255,.62); text-transform: uppercase; letter-spacing: .12em; font-size: 12px; font-weight: 800; }
+    .thesis h3 { font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(34px, 6vw, 58px); font-weight: 400; line-height: 1.05; margin-top: 7px; }
+    .branch-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; }
+    .branch { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    .branch.pro { border-left: 5px solid #3a8a5c; }
+    .branch.contra { border-left: 5px solid #c08a30; }
+    .branch h4 { margin-bottom: 8px; font-size: 16px; }
+    .branch p { color: var(--text-secondary); font-size: 14px; }
+
+    .quote-box { max-width: 900px; margin: 0 auto; padding: 28px; border-radius: 22px; background: var(--bg-card); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+    .quote-box p { color: var(--text-secondary); font-size: 17px; }
+    .quote-box strong { color: var(--text-primary); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(45,43,40,.54); display: none; align-items: center; justify-content: center;
+      padding: 18px; z-index: 999; backdrop-filter: blur(6px);
+    }
+    .modal-backdrop.active { display: flex; animation: fadeIn .18s ease both; }
+    .modal {
+      width: min(930px, 100%); max-height: min(86vh, 900px); overflow: auto;
+      background: var(--bg-card); border-radius: 24px; box-shadow: var(--shadow-lg); border: 1px solid rgba(255,255,255,.7);
+    }
+    .modal-header { padding: 24px 28px; background: var(--bg-primary); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+    .modal-title { font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(32px, 6vw, 54px); font-weight: 400; line-height: 1; color: var(--modal-color, var(--accent)); }
+    .modal-subtitle { color: var(--text-tertiary); font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 8px; }
+    .close { width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--border); background: white; cursor: pointer; font-size: 22px; color: var(--text-secondary); flex: 0 0 auto; }
+    .modal-body { padding: 26px 28px 32px; }
+    .modal-body h4 { color: var(--text-primary); font-size: 17px; margin: 18px 0 8px; }
+    .modal-body p { color: var(--text-secondary); margin-bottom: 12px; }
+    .modal-body ul { margin: 10px 0 14px 22px; color: var(--text-secondary); }
+    .modal-body li { margin-bottom: 7px; }
+    .debate-question { background: var(--accent-light); border: 1px solid rgba(217,119,87,.16); padding: 16px; border-radius: 16px; color: var(--text-primary); font-weight: 800; margin-top: 18px; }
+    .reflection { background: var(--bg-secondary); padding: 14px 16px; border-radius: 14px; color: var(--text-secondary); margin-top: 10px; }
+    .definition { border-left: 4px solid var(--accent); background: var(--bg-primary); padding: 15px 16px; border-radius: 0 14px 14px 0; margin: 14px 0; color: var(--text-secondary); }
+
+    .fab { position: fixed; right: 18px; bottom: 18px; z-index: 80; display: flex; flex-direction: column; gap: 8px; }
+    .fab .btn { background: var(--text-primary); color: white; border-color: transparent; }
+
+    .footer { max-width: var(--max); margin: 0 auto; padding: 24px 20px; border-top: 1px solid var(--border); text-align: center; }
+    .footer p { font-size: 13px; color: var(--text-tertiary); }
+    .footer a { color: var(--accent); text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .section, .hero { animation: fadeUp .45s ease both; }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; }
+      .cards-grid, .cards-grid.two, .branch-grid { grid-template-columns: 1fr; }
+      .question-list { grid-template-columns: 1fr; }
+      .header-badge { display: none; }
+    }
+    @media (max-width: 700px) {
+      .main { padding: 28px 14px 60px; }
+      .section-title { letter-spacing: .02em; }
+      .hero-panel { padding: 26px 20px; }
+      .header-actions .btn:not(.accent) { display:none; }
+      .modal-header, .modal-body { padding-left: 20px; padding-right: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo-area">
+        <div class="logo-icon">φ</div>
+        <span class="logo-text">Filosofía</span>
+      </div>
+      <div class="header-actions">
+        <span class="header-badge">IES Alquipir · Cehegín</span>
+        <button class="btn" onclick="window.print()">Imprimir</button>
+        <button class="btn accent" id="fullscreenBtn">Pantalla completa</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="hero" id="inicio">
+      <div class="hero-panel">
+        <span class="eyebrow">Foro Kialo Edu · Filosofía y ciudadanía digital</span>
+        <h1>Desinformación, posverdad y verdad pública</h1>
+        <p class="lead">¿Vivimos en una época en la que la verdad importa menos que la emoción? Una propuesta de debate filosófico para analizar bulos, algoritmos, opinión, conocimiento, libertad y democracia.</p>
+        <div class="hero-actions">
+          <a class="btn accent" href="#ejemplos">Ver ejemplos reales</a>
+          <a class="btn" href="#filosofos">Explorar filósofos</a>
+          <a class="btn" href="#kialo">Estructura Kialo</a>
+        </div>
+      </div>
+      <aside class="side-panel">
+        <div>
+          <span class="eyebrow">Navegación</span>
+          <h2 class="side-title">Pensar antes de compartir</h2>
+        </div>
+        <ul>
+          <li><a href="#introduccion">01 · Introducción</a></li>
+          <li><a href="#ejemplos">02 · Ejemplos reales</a></li>
+          <li><a href="#filosofos">03 · Autores</a></li>
+          <li><a href="#kialo">04 · Debate en Kialo</a></li>
+          <li><a href="#consigna">05 · Consigna final</a></li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="section" id="introduccion" style="--sc:#B06C1A">
+      <div class="section-header">
+        <span class="sh-icon">🧭</span>
+        <span class="section-title">Introducción</span>
+        <div class="sh-rule-row"><span class="sh-gem">◆</span><span class="sh-rule"></span><span class="sh-gem">◇</span><span class="sh-rule"></span><span class="sh-gem">◆</span></div>
+      </div>
+      <div class="intro-text">
+        <p>Vivimos rodeados de información. Nunca antes había sido tan fácil acceder a noticias, opiniones, imágenes, vídeos y datos. Sin embargo, también nunca había sido tan fácil manipular, difundir rumores o confundir opinión con verdad.</p>
+        <p>A este fenómeno se le suele llamar <strong>posverdad</strong>: una situación en la que los hechos objetivos parecen influir menos en la opinión pública que las emociones, las creencias personales, la identidad de grupo o la repetición constante de ciertos mensajes.</p>
+        <p>Pero este problema no es solo tecnológico. No se reduce a las redes sociales, los bulos o los algoritmos. Es un problema profundamente filosófico.</p>
+        <div class="question-list">
+          <span>¿Qué es la verdad?</span>
+          <span>¿Cómo distinguimos conocimiento de opinión?</span>
+          <span>¿Somos libres si nuestras creencias son manipuladas?</span>
+          <span>¿Quién responde cuando se difunde información falsa?</span>
+          <span>¿Puede sobrevivir una democracia sin confianza en los hechos?</span>
+          <span>¿Cómo debatir sin caer en propaganda o censura?</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ejemplos" style="--sc:#2E7D8C">
+      <div class="section-header">
+        <span class="sh-icon">🌐</span>
+        <span class="section-title">Ejemplos reales</span>
+        <div class="sh-rule-row"><span class="sh-gem">◆</span><span class="sh-rule"></span><span class="sh-gem">◇</span><span class="sh-rule"></span><span class="sh-gem">◆</span></div>
+      </div>
+      <div class="cards-grid">
+        <button class="card" data-modal="covid-negacion" style="--card-bg:rgba(46,125,140,.10);--sc:#2E7D8C"><div class="card-top"><span class="card-icon">🦠</span><span class="card-num">01</span></div><div class="card-body"><span class="card-title">COVID-19: “el virus no existe”</span><span class="card-desc">Negación, cansancio social, miedo y rechazo a las restricciones.</span><span class="card-tag">Platón · infodemia</span></div><span class="card-arrow">→</span></button>
+        <button class="card" data-modal="vacunas" style="--card-bg:rgba(217,119,87,.10);--sc:#D97757"><div class="card-top"><span class="card-icon">💉</span><span class="card-num">02</span></div><div class="card-body"><span class="card-title">Vacunas: rumores y conspiraciones</span><span class="card-desc">Miedo, microchips, ADN y confusión entre duda crítica y conspiracionismo.</span><span class="card-tag">Descartes · duda</span></div><span class="card-arrow">→</span></button>
+        <button class="card" data-modal="cinco-g" style="--card-bg:rgba(176,108,26,.10);--sc:#B06C1A"><div class="card-top"><span class="card-icon">📡</span><span class="card-num">03</span></div><div class="card-body"><span class="card-title">COVID-19 y 5G</span><span class="card-desc">Una falsa relación causal convertida en explicación viral.</span><span class="card-tag">Aristóteles · falacia</span></div><span class="card-arrow">→</span></button>
+        <button class="card" data-modal="remedios" style="--card-bg:rgba(26,128,80,.10);--sc:#1A8050"><div class="card-top"><span class="card-icon">🧪</span><span class="card-num">04</span></div><div class="card-body"><span class="card-title">Automedicación y remedios falsos</span><span class="card-desc">Cuando la desinformación deja de ser teórica y daña la salud.</span><span class="card-tag">Kant · responsabilidad</span></div><span class="card-arrow">→</span></button>
+        <button class="card" data-modal="politica" style="--card-bg:rgba(176,48,40,.10);--sc:#B03028"><div class="card-top"><span class="card-icon">🗳️</span><span class="card-num">05</span></div><div class="card-body"><span class="card-title">Elecciones y política</span><span class="card-desc">Mensajes diseñados para provocar miedo, indignación o rechazo.</span><span class="card-tag">Arendt · hechos comunes</span></div><span class="card-arrow">→</span></button>
+        <button class="card" data-modal="deepfakes" style="--card-bg:rgba(107,63,160,.10);--sc:#6B3FA0"><div class="card-top"><span class="card-icon">🎭</span><span class="card-num">06</span></div><div class="card-body"><span class="card-title">Deepfakes e imágenes manipuladas</span><span class="card-desc">La imagen parece una prueba, pero puede ser una apariencia fabricada.</span><span class="card-tag">Platón · sombras</span></div><span class="card-arrow">→</span></button>
+        <button class="card" data-modal="algoritmos" style="--card-bg:rgba(26,110,159,.10);--sc:#1A6E9F"><div class="card-top"><span class="card-icon">🧠</span><span class="card-num">07</span></div><div class="card-body"><span class="card-title">Algoritmos y burbujas informativas</span><span class="card-desc">La estructura tecnológica premia lo viral, polémico y emocional.</span><span class="card-tag">Foucault · poder</span></div><span class="card-arrow">→</span></button>
+      </div>
+    </section>
+
+    <section class="section" id="filosofos" style="--sc:#B03028">
+      <div class="section-header">
+        <span class="sh-icon">📜</span>
+        <span class="section-title">Autores</span>
+        <div class="sh-rule-row"><span class="sh-gem">◆</span><span class="sh-rule"></span><span class="sh-gem">◇</span><span class="sh-rule"></span><span class="sh-gem">◆</span></div>
+      </div>
+      <div class="cards-grid">
+        <button class="card" data-modal="platon"><div class="card-top"><span class="card-icon">🏛️</span><span class="card-num">P</span></div><div class="card-body"><span class="card-title">Platón</span><span class="card-desc">Opinión, conocimiento y caverna digital.</span><span class="card-tag">doxa / episteme</span></div><span class="card-arrow">→</span></button>
+        <button class="card" data-modal="aristoteles"><div class="card-top"><span class="card-icon">⚖️</span><span class="card-num">A</span></div><div class="card-body"><span class="card-title">Aristóteles</span><span class="card-desc">Argumentación racional, falacias y educación del juicio.</span><span class="card-tag">lógica / retórica</span></div><span class="card-arrow">→</span></button>
+        <button class="card" data-modal="descartes"><div class="card-top"><span class="card-icon">🔎</span><span class="card-num">D</span></div><div class="card-body"><span class="card-title">Descartes</span><span class="card-desc">La duda metódica como defensa frente al engaño.</span><span class="card-tag">duda crítica</span></div><span class="card-arrow">→</span></button>
+        <button class="card" data-modal="kant"><div class="card-top"><span class="card-icon">💡</span><span class="card-num">K</span></div><div class="card-body"><span class="card-title">Kant</span><span class="card-desc">Autonomía, Ilustración y pensar por uno mismo.</span><span class="card-tag">sapere aude</span></div><span class="card-arrow">→</span></button>
+        <button class="card" data-modal="nietzsche"><div class="card-top"><span class="card-icon">⚡</span><span class="card-num">N</span></div><div class="card-body"><span class="card-title">Nietzsche</span><span class="card-desc">Perspectivas, interpretaciones y sospecha.</span><span class="card-tag">interpretación</span></div><span class="card-arrow">→</span></button>
+        <button class="card" data-modal="arendt"><div class="card-top"><span class="card-icon">🕊️</span><span class="card-num">H</span></div><div class="card-body"><span class="card-title">Hannah Arendt</span><span class="card-desc">Mentira política y destrucción del mundo común.</span><span class="card-tag">verdad factual</span></div><span class="card-arrow">→</span></button>
+        <button class="card" data-modal="foucault"><div class="card-top"><span class="card-icon">🏛️</span><span class="card-num">F</span></div><div class="card-body"><span class="card-title">Foucault</span><span class="card-desc">Verdad, poder, instituciones y algoritmos.</span><span class="card-tag">poder / saber</span></div><span class="card-arrow">→</span></button>
+        <button class="card" data-modal="habermas"><div class="card-top"><span class="card-icon">💬</span><span class="card-num">J</span></div><div class="card-body"><span class="card-title">Habermas</span><span class="card-desc">Diálogo racional, espacio público y democracia.</span><span class="card-tag">razón comunicativa</span></div><span class="card-arrow">→</span></button>
+      </div>
+    </section>
+
+    <section class="section" id="kialo" style="--sc:#1A8050">
+      <div class="section-header">
+        <span class="sh-icon">🧩</span>
+        <span class="section-title">Kialo Edu</span>
+        <div class="sh-rule-row"><span class="sh-gem">◆</span><span class="sh-rule"></span><span class="sh-gem">◇</span><span class="sh-rule"></span><span class="sh-gem">◆</span></div>
+      </div>
+      <div class="kialo-map">
+        <div class="thesis"><span class="label">Tesis principal</span><h3>La desinformación y la posverdad son una amenaza para la libertad y la democracia.</h3></div>
+        <div class="branch-grid">
+          <div class="branch pro"><h4>A favor · Sin verdad compartida no hay democracia.</h4><p>Con Arendt y Habermas: el debate político necesita hechos comunes y condiciones racionales de diálogo.</p></div>
+          <div class="branch pro"><h4>A favor · Manipulan creencias y decisiones.</h4><p>Con Platón, Descartes y Kant: confundimos sombras con realidad, no dudamos bien y renunciamos a la autonomía.</p></div>
+          <div class="branch pro"><h4>A favor · Plataformas y poderes influyen en lo visible.</h4><p>Con Foucault y Nietzsche: hay intereses, instituciones, algoritmos e interpretaciones en juego.</p></div>
+          <div class="branch contra"><h4>Matiz · La propaganda no es nueva.</h4><p>Siempre ha habido manipulación: lo nuevo puede ser la velocidad, escala y personalización digital.</p></div>
+          <div class="branch contra"><h4>Matiz · Combatir bulos no debe justificar la censura.</h4><p>La defensa de la verdad debe equilibrarse con libertad de expresión, crítica legítima y control del poder.</p></div>
+          <div class="branch contra"><h4>Matiz · No toda discrepancia es desinformación.</h4><p>Conviene distinguir crítica razonada, interpretación honesta, error, bulo y mentira deliberada.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="consigna" style="--sc:#6B3FA0">
+      <div class="section-header">
+        <span class="sh-icon">✍️</span>
+        <span class="section-title">Consigna</span>
+        <div class="sh-rule-row"><span class="sh-gem">◆</span><span class="sh-rule"></span><span class="sh-gem">◇</span><span class="sh-rule"></span><span class="sh-gem">◆</span></div>
+      </div>
+      <div class="quote-box">
+        <p><strong>En este foro vamos a debatir si la desinformación y la posverdad amenazan nuestra libertad y nuestra vida democrática.</strong></p>
+        <p>Para participar, no basta con decir “estoy de acuerdo” o “no estoy de acuerdo”. Cada intervención debe aportar una razón, un ejemplo o una conexión con alguno de los filósofos estudiados.</p>
+        <p>Debatir sobre la posverdad no consiste solo en hablar de fake news. Consiste en preguntarnos qué tipo de ciudadanos queremos ser: personas que repiten lo que otros dicen, o personas capaces de pensar, verificar, argumentar, escuchar y rectificar.</p>
+        <div class="debate-question">En este foro no se trata de “ganar” el debate, sino de aprender a pensar mejor.</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="fab">
+    <button class="btn" onclick="scrollTo({top:0, behavior:'smooth'})">↑ Inicio</button>
+  </div>
+
+  <footer class="footer">
+    <p>Materiales elaborados para Filosofía · IES Alquipir · Diseño inspirado en Filoalquipir</p>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <article class="modal">
+      <div class="modal-header">
+        <div><div class="modal-subtitle" id="modalKicker">Contenido ampliado</div><h2 class="modal-title" id="modalTitle"></h2></div>
+        <button class="close" id="closeModal" aria-label="Cerrar ventana">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </article>
+  </div>
+
+  <script>
+    const modalData = {
+      'covid-negacion': { color:'#2E7D8C', kicker:'Ejemplo real · COVID-19', title:'“El virus no existe” o “es una exageración”', body:`<p>Durante la pandemia circularon mensajes que negaban la gravedad del virus o incluso su existencia. En algunos casos, no se trataba solo de ignorancia, sino de una reacción emocional: miedo, cansancio, rechazo a las restricciones o desconfianza hacia las instituciones.</p><p>Esto es posverdad porque muchas personas no evaluaban los datos sanitarios, sino que aceptaban la versión que les resultaba más cómoda o que coincidía con su grupo.</p><h4>Conexión filosófica</h4><p>Con <strong>Platón</strong>, podríamos decir que algunas personas preferían las “sombras” de la caverna —mensajes simples, virales y tranquilizadores— antes que una realidad compleja y difícil.</p><div class="definition"><strong>Infodemia:</strong> exceso de información sobre un tema, mezclando datos verdaderos, falsos o confusos, que dificulta distinguir la verdad y tomar decisiones responsables.</div><div class="debate-question">¿Por qué a veces preferimos creer una explicación falsa pero sencilla antes que una verdad incómoda?</div>`},
+      'vacunas': { color:'#D97757', kicker:'Ejemplo real · COVID-19', title:'Vacunas: miedo, rumores y desconfianza', body:`<p>Otro ejemplo fue la difusión de mensajes falsos o engañosos sobre las vacunas: que modificaban el ADN, que contenían microchips, que eran parte de un plan oculto o que eran más peligrosas que la propia enfermedad.</p><p>El miedo a una vacuna nueva, la desconfianza hacia farmacéuticas o gobiernos, y la repetición constante de mensajes alarmistas hicieron que algunas personas rechazaran información científica contrastada.</p><h4>Conexión filosófica</h4><p>Con <strong>Descartes</strong>, podemos distinguir entre una duda razonable y una duda mal usada. Dudar, pedir información y consultar fuentes fiables puede ser pensamiento crítico. Rechazar cualquier prueba porque “todo está manipulado” puede convertirse en conspiracionismo.</p><div class="definition"><strong>Conspiracionismo:</strong> forma de pensamiento que atribuye hechos sociales, políticos o científicos a complots ocultos de grupos poderosos, sin pruebas suficientes y rechazando explicaciones alternativas.</div><div class="debate-question">¿Dónde está la diferencia entre pensar críticamente y desconfiar de todo?</div>`},
+      'cinco-g': { color:'#B06C1A', kicker:'Ejemplo real · COVID-19', title:'COVID-19 y 5G: una falsa relación causal', body:`<p>Uno de los bulos más conocidos fue la idea de que la tecnología 5G causaba o propagaba la COVID-19. Esta afirmación no tenía base científica, pero se difundió porque ofrecía una explicación sencilla y emocionalmente potente: había “culpables” claros y una tecnología desconocida a la que temer.</p><p>La posverdad no consiste solo en mentir, sino también en conectar datos reales de forma falsa. Es verdad que existía tecnología 5G. Es verdad que existía una pandemia. Lo falso era establecer una relación causal entre ambas cosas.</p><h4>Conexión filosófica</h4><p>Con <strong>Aristóteles</strong>, podemos trabajar las falacias: que dos cosas ocurran al mismo tiempo no significa que una cause la otra.</p><div class="definition"><strong>Falacia de falsa causa:</strong> confundir correlación, sucesión temporal o coincidencia con causalidad. Una variante es <em>post hoc ergo propter hoc</em>: “después de esto, por tanto, a causa de esto”.</div><div class="debate-question">¿Por qué nos convencen tanto las explicaciones que encuentran un culpable claro?</div>`},
+      'remedios': { color:'#1A8050', kicker:'Ejemplo real · salud pública', title:'Automedicación y remedios falsos', body:`<p>También circularon supuestos remedios milagrosos contra la COVID-19: beber ciertos productos, tomar medicamentos sin indicación médica o usar tratamientos no demostrados.</p><p>Aquí se ve muy bien que la posverdad no es solo un problema teórico. Puede afectar directamente a la salud y a la vida.</p><h4>Conexión filosófica</h4><p>Con <strong>Kant</strong>, podemos hablar de responsabilidad. Compartir un falso remedio “por si acaso” no es inocente: puede dañar a otros. Pensar por uno mismo también implica comprobar antes de difundir.</p><div class="debate-question">¿Somos responsables de las consecuencias de una información falsa que compartimos sin verificar?</div>`},
+      'politica': { color:'#B03028', kicker:'Ejemplo real · democracia', title:'Elecciones y política: emociones frente a hechos', body:`<p>La posverdad también aparece en campañas políticas. A veces un mensaje no busca informar, sino provocar miedo, indignación o rechazo hacia un adversario. Puede usar datos sacados de contexto, imágenes manipuladas o frases diseñadas para hacerse virales.</p><p>El problema no es que haya ideologías diferentes. Eso es normal en democracia. El problema aparece cuando la opinión pública se forma más por emociones intensas que por hechos comprobables.</p><h4>Conexión filosófica</h4><p>Con <strong>Hannah Arendt</strong>, esto es peligroso porque la política necesita un mundo común de hechos. Si cada grupo vive en una realidad distinta, el debate democrático se rompe.</p><div class="debate-question">¿Puede haber democracia si cada grupo cree tener sus propios hechos?</div>`},
+      'deepfakes': { color:'#6B3FA0', kicker:'Ejemplo real · imagen e IA', title:'Deepfakes e imágenes manipuladas', body:`<p>Hoy circulan imágenes o vídeos manipulados con inteligencia artificial. A veces muestran a una persona diciendo o haciendo algo que nunca ocurrió. Aunque luego se desmientan, el daño ya está hecho: muchas personas recuerdan la emoción inicial, no la corrección posterior.</p><p>Esto conecta directamente con la posverdad: la imagen parece una prueba, pero puede ser una construcción.</p><h4>Conexión filosófica</h4><p>Con <strong>Platón</strong>, sería una nueva forma de sombra: no vemos la realidad, sino una apariencia fabricada que tomamos como verdadera.</p><div class="debate-question">Si una imagen ya no basta como prueba, ¿cómo podemos saber qué es verdad?</div>`},
+      'algoritmos': { color:'#1A6E9F', kicker:'Ejemplo real · plataformas', title:'Algoritmos y burbujas informativas', body:`<p>Muchas plataformas nos muestran contenidos parecidos a los que ya hemos visto o compartido. Eso puede encerrarnos en burbujas: si una persona consume teorías conspirativas, vídeos extremistas o noticias falsas, el sistema puede recomendarle más contenido parecido.</p><p>Aquí la posverdad no depende solo de una persona que miente. También depende de una estructura tecnológica que premia lo que retiene la atención.</p><h4>Conexión filosófica</h4><p>Con <strong>Foucault</strong>, la pregunta sería: ¿quién controla hoy las condiciones de visibilidad de la verdad? No solo importa si algo es verdadero, sino quién decide qué vemos, qué se oculta, qué se viraliza y qué parece importante.</p><div class="debate-question">¿Somos libres al informarnos si los algoritmos deciden qué información aparece ante nosotros?</div>`},
+      'platon': { color:'#B06C1A', kicker:'Filósofo · conocimiento y apariencia', title:'Platón: opinión, conocimiento y caverna digital', body:`<p>Platón distinguía entre <strong>doxa</strong>, la opinión, y <strong>episteme</strong>, el conocimiento verdadero. Para él, muchas personas viven creyendo saber, cuando en realidad solo manejan apariencias, rumores o creencias poco examinadas.</p><p>En el mito de la caverna, los prisioneros ven sombras proyectadas en la pared y las toman por la realidad. Hoy también podemos confundir titulares llamativos, vídeos sacados de contexto, imágenes manipuladas o discursos simplificados con conocimiento auténtico.</p><p>Desde Platón, la posverdad puede entenderse como una nueva forma de ignorancia: no solo no saber, sino <strong>creer que se sabe</strong> porque se ha visto algo muchas veces en redes.</p><div class="debate-question">¿Las redes sociales funcionan hoy como una nueva caverna platónica?</div><div class="reflection"><strong>Línea de reflexión:</strong> no basta con recibir información. Hay que preguntarse si esa información nos acerca al conocimiento o solo refuerza las sombras que ya queríamos ver.</div>`},
+      'aristoteles': { color:'#B06C1A', kicker:'Filósofo · razón y juicio', title:'Aristóteles: argumentos y falacias', body:`<p>Aristóteles nos ayuda a pensar la diferencia entre convencer y razonar bien. En su estudio de la lógica y la retórica, mostró que los seres humanos podemos persuadir mediante argumentos racionales, pero también mediante emociones, apariencias o recursos engañosos.</p><p>Muchas noticias falsas no convencen porque estén bien fundamentadas, sino porque apelan al miedo, la indignación, el resentimiento o el deseo de pertenecer a un grupo.</p><p>Desde Aristóteles, una democracia necesita ciudadanos capaces de distinguir entre un argumento sólido y una simple estrategia de persuasión.</p><div class="debate-question">¿Una opinión vale lo mismo si no está apoyada en argumentos o evidencias?</div><div class="reflection"><strong>Línea de reflexión:</strong> tener derecho a opinar no significa que todas las opiniones estén igual de justificadas.</div>`},
+      'descartes': { color:'#1A6E9F', kicker:'Filósofo · duda metódica', title:'Descartes: la duda como defensa frente al engaño', body:`<p>Descartes propuso la duda metódica como camino hacia el conocimiento seguro. Su objetivo no era desconfiar de todo para quedarse paralizado, sino evitar aceptar como verdadero aquello que pudiera ser falso.</p><p>Ante una noticia impactante, un vídeo viral o una acusación grave, una actitud cartesiana nos llevaría a detenernos antes de creer o compartir.</p><ul><li>¿De dónde viene esta información?</li><li>¿Quién la publica?</li><li>¿Qué pruebas ofrece?</li><li>¿Podría estar sacada de contexto?</li><li>¿Hay fuentes fiables que la confirmen?</li><li>¿La creo porque es verdadera o porque encaja con lo que ya pensaba?</li></ul><p>La duda debe ser un método para buscar mejor la verdad, no una excusa para negar cualquier verdad.</p><div class="debate-question">¿Deberíamos aplicar una “duda cartesiana” antes de compartir información en redes?</div>`},
+      'kant': { color:'#D97757', kicker:'Filósofo · autonomía', title:'Kant: Ilustración y pensar por uno mismo', body:`<p>Kant definió la Ilustración como la salida del ser humano de su minoría de edad. Ser menor de edad no significa ser joven, sino depender de otros para pensar: aceptar ideas sin examinarlas, obedecer intelectualmente, repetir lo que otros dicen.</p><p>Su lema ilustrado, <strong>“atrévete a saber”</strong>, puede aplicarse al problema de la desinformación. En redes muchas veces compartimos sin leer, opinamos sin comprobar y repetimos consignas del grupo.</p><p>Desde Kant, la libertad no consiste solo en poder decir lo que queramos. Consiste en ser capaces de usar nuestra razón de manera autónoma.</p><div class="debate-question">¿Compartir información sin verificarla es una forma de renunciar a pensar por uno mismo?</div><div class="reflection"><strong>Línea de reflexión:</strong> la autonomía no consiste en “tener mi propia opinión” sin más, sino en poder justificarla racionalmente.</div>`},
+      'nietzsche': { color:'#B03028', kicker:'Filósofo · interpretación', title:'Nietzsche: perspectivas, interpretaciones y sospecha', body:`<p>Nietzsche complica el debate porque muestra que muchas supuestas verdades están atravesadas por perspectivas, valores, intereses y relaciones de fuerza.</p><p>Una noticia no suele ser una simple copia de la realidad. Selecciona hechos, usa ciertas palabras, coloca un titular, elige imágenes y decide qué voces aparecen y cuáles quedan fuera.</p><p>Pero reconocer que toda información está interpretada no significa aceptar que todo vale. No es lo mismo una interpretación razonada, contrastada y honesta que una mentira fabricada deliberadamente.</p><div class="debate-question">¿Reconocer que hay interpretaciones significa aceptar que “todo vale”?</div><div class="reflection"><strong>Línea de reflexión:</strong> Nietzsche ayuda a desconfiar de verdades impuestas, pero no obliga a aceptar cualquier falsedad.</div>`},
+      'arendt': { color:'#B03028', kicker:'Filósofa · política y hechos', title:'Hannah Arendt: mentira y destrucción del mundo común', body:`<p>Hannah Arendt reflexionó sobre la relación entre verdad, mentira y política. La mentira política no es solo un error aislado: puede destruir el espacio común en el que los ciudadanos debaten y actúan juntos.</p><p>Una democracia necesita desacuerdo, pero ese desacuerdo necesita un suelo común: algunos hechos básicos compartidos. Si cada grupo vive en su propia realidad, el debate democrático se vuelve casi imposible.</p><p>Cuando la frontera entre verdad y mentira se debilita, muchas personas caen en el cinismo: “todos mienten”, “nada es verdad”, “todo es propaganda”. Esa actitud también beneficia al poder.</p><div class="debate-question">¿Puede haber democracia si no estamos de acuerdo ni siquiera en los hechos básicos?</div><div class="reflection"><strong>Línea de reflexión:</strong> la democracia no exige pensar todos igual, pero sí compartir un mínimo mundo común sobre el que discutir.</div>`},
+      'foucault': { color:'#1A6E9F', kicker:'Filósofo · verdad y poder', title:'Foucault: verdad, poder e instituciones', body:`<p>Foucault analizó la relación entre verdad y poder. No basta con preguntar si algo es verdadero o falso. También hay que preguntar cómo una sociedad decide qué cuenta como verdadero, quién tiene autoridad para hablar, qué instituciones producen conocimiento y qué intereses están en juego.</p><p>La verdad circula dentro de sistemas sociales: universidades, medios, tribunales, hospitales, gobiernos, plataformas digitales, empresas tecnológicas o redes sociales.</p><ul><li>¿Quién decide qué información vemos primero?</li><li>¿Qué papel tienen los algoritmos?</li><li>¿Por qué ciertas voces aparecen como expertas?</li><li>¿Qué intereses económicos hay detrás de la atención digital?</li></ul><div class="debate-question">¿Quién decide hoy qué información vemos y qué consideramos creíble?</div>`},
+      'habermas': { color:'#1A8050', kicker:'Filósofo · diálogo democrático', title:'Habermas: diálogo racional y espacio público', body:`<p>Habermas defendió la importancia de una razón comunicativa. Una sociedad democrática necesita espacios donde las personas puedan dialogar, argumentar, escuchar razones y buscar acuerdos sin manipulación ni violencia.</p><p>Su ideal es una comunicación en la que no gana quien grita más, quien emociona más o quien tiene más poder, sino quien ofrece mejores razones.</p><p>La posverdad amenaza este ideal porque sustituye el diálogo por propaganda, polarización o manipulación emocional.</p><ul><li>Libertad para expresarse.</li><li>Disposición a escuchar.</li><li>Razones y pruebas.</li><li>Posibilidad de rectificar.</li><li>Crítica de argumentos, no ataques personales.</li></ul><div class="debate-question">¿Qué condiciones tendría que cumplir un debate online para ser verdaderamente racional y democrático?</div>`}
+    };
+
+    const backdrop = document.getElementById('modalBackdrop');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalKicker = document.getElementById('modalKicker');
+    const modalBody = document.getElementById('modalBody');
+    const closeModal = document.getElementById('closeModal');
+
+    function openModal(id){
+      const data = modalData[id];
+      if(!data) return;
+      modalTitle.textContent = data.title;
+      modalKicker.textContent = data.kicker;
+      modalBody.innerHTML = data.body;
+      document.documentElement.style.setProperty('--modal-color', data.color || '#D97757');
+      backdrop.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      closeModal.focus();
+    }
+    function close(){ backdrop.classList.remove('active'); document.body.style.overflow = ''; }
+    document.querySelectorAll('[data-modal]').forEach(el => el.addEventListener('click', () => openModal(el.dataset.modal)));
+    closeModal.addEventListener('click', close);
+    backdrop.addEventListener('click', (e) => { if(e.target === backdrop) close(); });
+    document.addEventListener('keydown', (e) => { if(e.key === 'Escape') close(); });
+
+    document.getElementById('fullscreenBtn').addEventListener('click', async () => {
+      try {
+        if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+        else await document.exitFullscreen();
+      } catch(e) {}
+    });
+  </script>
+</body>
+</html>
